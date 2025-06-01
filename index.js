@@ -21,6 +21,10 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
+
+        await client.connect();
+
+
     const recipeCollection = client.db('recipeDB').collection('recipes');
     const topRecipeCollection = client.db('topRecipeDB').collection('topRecipes');
     const blogCollection = client.db('blogDB').collection('blogs');
